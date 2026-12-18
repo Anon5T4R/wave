@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "Toca" "\0"
-            VALUE "FileDescription", "Toca" "\0"
+            VALUE "CompanyName", "Wave" "\0"
+            VALUE "FileDescription", "Wave" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "toca" "\0"
+            VALUE "InternalName", "wave" "\0"
             VALUE "LegalCopyright", "Baseado no FluffyChat, AGPL-3.0-or-later" "\0"
-            VALUE "OriginalFilename", "toca.exe" "\0"
-            VALUE "ProductName", "Toca" "\0"
+            VALUE "OriginalFilename", "wave.exe" "\0"
+            VALUE "ProductName", "Wave" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

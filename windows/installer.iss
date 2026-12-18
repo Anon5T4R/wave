@@ -1,4 +1,4 @@
-﻿; Inno Setup script for the Toca (FluffyChat) Windows installer.
+﻿; Inno Setup script for the Wave (FluffyChat) Windows installer.
 ; Build with: scripts/package-windows.ps1
 
 #ifndef AppVersion
@@ -13,10 +13,10 @@
 ; Never change the AppId! Inno Setup uses it to detect an existing
 ; installation, so that a new installer updates it in place.
 AppId={{7E2B9C14-63D8-4B0F-8A71-2F5CDE904A36}
-AppName=Toca
+AppName=Wave
 AppVersion={#AppVersion}
-AppVerName=Toca {#AppVersion}
-AppPublisher=Toca (baseado no FluffyChat)
+AppVerName=Wave {#AppVersion}
+AppPublisher=Wave (baseado no FluffyChat)
 AppPublisherURL=https://fluffychat.im
 AppSupportURL=https://github.com/krille-chan/fluffychat/issues
 AppUpdatesURL=https://taylorserver.com.br
@@ -24,17 +24,17 @@ VersionInfoVersion={#AppVersion}
 ; Per-user installation into %LOCALAPPDATA%\Programs, so that neither the
 ; installation nor updates require admin rights.
 PrivilegesRequired=lowest
-DefaultDirName={autopf}\Toca
+DefaultDirName={autopf}\Wave
 DisableProgramGroupPage=yes
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 CloseApplications=yes
 RestartApplications=yes
 SetupIconFile=runner\resources\app_icon.ico
-UninstallDisplayIcon={app}\toca.exe
+UninstallDisplayIcon={app}\wave.exe
 LicenseFile=..\LICENSE
 OutputDir=..\build\windows\installer
-OutputBaseFilename=toca-windows-x64-setup
+OutputBaseFilename=wave-windows-x64-setup
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
@@ -66,8 +66,8 @@ Type: filesandordirs; Name: "{app}\data"
 Source: "{#BuildDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autoprograms}\Toca"; Filename: "{app}\toca.exe"
-Name: "{autodesktop}\Toca"; Filename: "{app}\toca.exe"; Tasks: desktopicon
+Name: "{autoprograms}\Wave"; Filename: "{app}\wave.exe"
+Name: "{autodesktop}\Wave"; Filename: "{app}\wave.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\toca.exe"; Description: "{cm:LaunchProgram,Toca}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\wave.exe"; Description: "{cm:LaunchProgram,Wave}"; Flags: nowait postinstall skipifsilent

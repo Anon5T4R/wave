@@ -1,6 +1,6 @@
-# Gera o Toca para Android, Windows e Linux. Os arquivos saem como artefatos da execução.
+# Gera o Wave para Android, Windows e Linux. Os arquivos saem como artefatos da execução.
 # O APK sai com uma chave descartável: a assinatura definitiva é feita no PC do dono, e a chave nunca sobe.
-name: Toca
+name: Wave
 
 on:
   workflow_dispatch:
@@ -25,7 +25,7 @@ jobs:
           printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=key\nstoreFile=../key.jks\n' "$P" "$P" > android/key.properties
       - run: flutter build apk --release --target-platform android-arm,android-arm64
       - uses: actions/upload-artifact@v7
-        with: {name: toca-android, path: build/app/outputs/apk/release/app-release.apk, retention-days: 7}
+        with: {name: wave-android, path: build/app/outputs/apk/release/app-release.apk, retention-days: 7}
 
   windows:
     runs-on: windows-latest
@@ -39,7 +39,7 @@ jobs:
       - run: flutter build windows --release
       - run: ./scripts/package-windows.ps1 -BuildMode Release
       - uses: actions/upload-artifact@v7
-        with: {name: toca-windows, path: build/windows/installer/toca-windows-x64*, retention-days: 7}
+        with: {name: wave-windows, path: build/windows/installer/wave-windows-x64*, retention-days: 7}
 
   linux:
     runs-on: ubuntu-latest
@@ -51,6 +51,6 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - run: flutter pub get
       - run: flutter build linux --release
-      - run: tar -czf toca-linux-x64.tar.gz -C build/linux/x64/release/bundle/ .
+      - run: tar -czf wave-linux-x64.tar.gz -C build/linux/x64/release/bundle/ .
       - uses: actions/upload-artifact@v7
-        with: {name: toca-linux, path: toca-linux-x64.tar.gz, retention-days: 7}
+        with: {name: wave-linux, path: wave-linux-x64.tar.gz, retention-days: 7}

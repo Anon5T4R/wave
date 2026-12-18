@@ -813,7 +813,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "inviteText": "{username} convidou você para o Toca.\n1. Instale o aplicativo\n2. Entre ou crie uma conta\n3. Abra o link do convite:\n{link}",
+    "inviteText": "{username} convidou você para o Wave.\n1. Instale o aplicativo\n2. Entre ou crie uma conta\n3. Abra o link do convite:\n{link}",
     "@inviteText": {
         "type": "String",
         "placeholders": {
@@ -970,7 +970,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "newMessageInFluffyChat": "💬 Nova mensagem no Toca",
+    "newMessageInFluffyChat": "💬 Nova mensagem no Wave",
     "@newMessageInFluffyChat": {
         "type": "String",
         "placeholders": {}

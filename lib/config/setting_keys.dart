@@ -52,7 +52,7 @@ enum AppSettings<T> {
   ),
   displayChatDetailsColumn('chat.fluffy.display_chat_details_column', false),
   // AppConfig-mirrored settings
-  applicationName<String>('chat.fluffy.application_name', 'Toca'),
+  applicationName<String>('chat.fluffy.application_name', 'Wave'),
   defaultHomeserver<String>(
     'chat.fluffy.default_homeserver',
     'chat.taylorserver.com.br',

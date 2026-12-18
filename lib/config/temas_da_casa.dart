@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Toca
+// SPDX-FileCopyrightText: 2026 Wave
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
