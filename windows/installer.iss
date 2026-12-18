@@ -1,4 +1,4 @@
-﻿; Inno Setup script for the FluffyChat Windows installer.
+﻿; Inno Setup script for the Toca (FluffyChat) Windows installer.
 ; Build with: scripts/package-windows.ps1
 
 #ifndef AppVersion
@@ -12,29 +12,29 @@
 [Setup]
 ; Never change the AppId! Inno Setup uses it to detect an existing
 ; installation, so that a new installer updates it in place.
-AppId={{4914EA58-B990-4CA5-BFAA-8EAC9A24F6A5}
-AppName=FluffyChat
+AppId={{7E2B9C14-63D8-4B0F-8A71-2F5CDE904A36}
+AppName=Toca
 AppVersion={#AppVersion}
-AppVerName=FluffyChat {#AppVersion}
-AppPublisher=Christian Kußowski
+AppVerName=Toca {#AppVersion}
+AppPublisher=Toca (baseado no FluffyChat)
 AppPublisherURL=https://fluffychat.im
 AppSupportURL=https://github.com/krille-chan/fluffychat/issues
-AppUpdatesURL=https://github.com/krille-chan/fluffychat/releases
+AppUpdatesURL=https://taylorserver.com.br
 VersionInfoVersion={#AppVersion}
 ; Per-user installation into %LOCALAPPDATA%\Programs, so that neither the
 ; installation nor updates require admin rights.
 PrivilegesRequired=lowest
-DefaultDirName={autopf}\FluffyChat
+DefaultDirName={autopf}\Toca
 DisableProgramGroupPage=yes
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 CloseApplications=yes
 RestartApplications=yes
 SetupIconFile=runner\resources\app_icon.ico
-UninstallDisplayIcon={app}\fluffychat.exe
+UninstallDisplayIcon={app}\toca.exe
 LicenseFile=..\LICENSE
 OutputDir=..\build\windows\installer
-OutputBaseFilename=fluffychat-windows-x64-setup
+OutputBaseFilename=toca-windows-x64-setup
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
@@ -66,8 +66,8 @@ Type: filesandordirs; Name: "{app}\data"
 Source: "{#BuildDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autoprograms}\FluffyChat"; Filename: "{app}\fluffychat.exe"
-Name: "{autodesktop}\FluffyChat"; Filename: "{app}\fluffychat.exe"; Tasks: desktopicon
+Name: "{autoprograms}\Toca"; Filename: "{app}\toca.exe"
+Name: "{autodesktop}\Toca"; Filename: "{app}\toca.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\fluffychat.exe"; Description: "{cm:LaunchProgram,FluffyChat}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\toca.exe"; Description: "{cm:LaunchProgram,Toca}"; Flags: nowait postinstall skipifsilent

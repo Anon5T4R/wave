@@ -7,6 +7,7 @@ import 'dart:ui';
 
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:fluffychat/config/setting_keys.dart';
+import 'package:fluffychat/config/temas_da_casa.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pages/chat/events/state_message.dart';
@@ -44,6 +45,8 @@ class SettingsStyleView extends StatelessWidget {
         child: Column(
           crossAxisAlignment: .stretch,
           children: [
+            GradeDeTemas(onEscolhe: controller.aplicaTema),
+            Divider(color: theme.dividerColor),
             Padding(
               padding: const EdgeInsets.all(12.0),
               child: SegmentedButton<ThemeMode>(
@@ -77,6 +80,14 @@ class SettingsStyleView extends StatelessWidget {
                   color: theme.colorScheme.secondary,
                   fontWeight: FontWeight.bold,
                 ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: OutlinedButton.icon(
+                onPressed: controller.escolheCor,
+                icon: const Icon(Icons.palette_outlined),
+                label: const Text('Escolher qualquer cor'),
               ),
             ),
             DynamicColorBuilder(

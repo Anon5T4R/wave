@@ -14,7 +14,7 @@ param(
 $ErrorActionPreference = "Stop"
 
 $buildDir = "build\windows\x64\runner\$BuildMode"
-if (-not (Test-Path "$buildDir\fluffychat.exe")) {
+if (-not (Test-Path "$buildDir\toca.exe")) {
     throw "No Windows build found in $buildDir. Run 'flutter build windows' first."
 }
 
@@ -38,4 +38,4 @@ if ($LASTEXITCODE -ne 0) {
     throw "Inno Setup failed with exit code $LASTEXITCODE"
 }
 
-Compress-Archive -Path "$buildDir\*" -DestinationPath build\windows\installer\fluffychat-windows-x64.zip -Force
+Compress-Archive -Path "$buildDir\*" -DestinationPath build\windows\installer\toca-windows-x64.zip -Force

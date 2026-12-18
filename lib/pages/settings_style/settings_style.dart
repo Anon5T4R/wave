@@ -5,10 +5,12 @@
 
 import 'package:file_picker/file_picker.dart';
 import 'package:fluffychat/config/setting_keys.dart';
+import 'package:fluffychat/config/temas_da_casa.dart';
 import 'package:fluffychat/utils/account_config.dart';
 import 'package:fluffychat/utils/file_selector.dart';
 import 'package:fluffychat/widgets/future_loading_dialog.dart';
 import 'package:fluffychat/widgets/theme_builder.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../widgets/matrix.dart';
@@ -27,6 +29,55 @@ class SettingsStyleController extends State<SettingsStyle> {
       color?.toARGB32() ?? AppSettings.colorSchemeSeedInt.defaultValue,
     );
     ThemeController.of(context).setPrimaryColor(color);
+  }
+
+  /// Aplica um tema pronto: cor, claro/escuro e fundo das conversas. O fundo
+  /// vai para a conta, então vale em todos os aparelhos da pessoa.
+  Future<void> aplicaTema(TemaDaCasa tema) async {
+    final client = Matrix.of(context).client;
+    final result = await showFutureLoadingDialog(
+      context: context,
+      future: () async {
+        final fundo = tema.fundo;
+        if (fundo == null) {
+          await client.setApplicationAccountConfig(
+            const ApplicationAccountConfig(),
+          );
+          return;
+        }
+        final bytes = await rootBundle.load(fundo);
+        final url = await client.uploadContent(
+          bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
+          filename: fundo.split('/').last,
+        );
+        await client.setApplicationAccountConfig(
+          ApplicationAccountConfig(
+            wallpaperUrl: url,
+            wallpaperOpacity: tema.opacidade,
+            wallpaperBlur: 0.0,
+          ),
+        );
+      },
+    );
+    if (result.error != null || !mounted) return;
+    setChatColor(tema.cor);
+    switchTheme(tema.modo);
+    setState(() {
+      _wallpaperOpacity = null;
+      _wallpaperBlur = null;
+    });
+  }
+
+  Future<void> escolheCor() async {
+    final cor = await showDialog<Color>(
+      context: context,
+      builder: (_) => EscolheCorDialog(
+        inicial: currentColor ?? Theme.of(context).colorScheme.primary,
+      ),
+    );
+    if (cor == null || !mounted) return;
+    setChatColor(cor);
+    setState(() {});
   }
 
   Future<void> setWallpaper() async {

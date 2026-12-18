@@ -1,0 +1,56 @@
+# Gera o Toca para Android, Windows e Linux. Os arquivos saem como artefatos da execução.
+# O APK sai com uma chave descartável: a assinatura definitiva é feita no PC do dono, e a chave nunca sobe.
+name: Toca
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/free_up_space
+      - uses: subosito/flutter-action@v2
+        with: {flutter-version-file: .fvmrc, cache: true}
+      - uses: dtolnay/rust-toolchain@stable
+      - run: flutter pub get
+      - name: Chave descartável
+        run: |
+          P=$(openssl rand -hex 16); echo "::add-mask::$P"
+          keytool -genkeypair -keystore android/key.jks -storepass "$P" -keypass "$P" -alias key -keyalg RSA -keysize 2048 -validity 30 -dname CN=descartavel
+          printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=key\nstoreFile=../key.jks\n' "$P" "$P" > android/key.properties
+      - run: flutter build apk --release --target-platform android-arm,android-arm64
+      - uses: actions/upload-artifact@v7
+        with: {name: toca-android, path: build/app/outputs/apk/release/app-release.apk, retention-days: 7}
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with: {flutter-version-file: .fvmrc, cache: true}
+      - uses: dtolnay/rust-toolchain@stable
+      - run: choco install innosetup -y
+      - run: flutter pub get
+      - run: flutter build windows --release
+      - run: ./scripts/package-windows.ps1 -BuildMode Release
+      - uses: actions/upload-artifact@v7
+        with: {name: toca-windows, path: build/windows/installer/toca-windows-x64*, retention-days: 7}
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y curl clang cmake ninja-build pkg-config libgtk-3-dev libblkid-dev liblzma-dev libjsoncpp-dev libsecret-1-dev libsecret-1-0 librhash1 libssl-dev libwebkit2gtk-4.1-dev
+      - uses: subosito/flutter-action@v2
+        with: {flutter-version-file: .fvmrc, cache: true}
+      - uses: dtolnay/rust-toolchain@stable
+      - run: flutter pub get
+      - run: flutter build linux --release
+      - run: tar -czf toca-linux-x64.tar.gz -C build/linux/x64/release/bundle/ .
+      - uses: actions/upload-artifact@v7
+        with: {name: toca-linux, path: toca-linux-x64.tar.gz, retention-days: 7}
