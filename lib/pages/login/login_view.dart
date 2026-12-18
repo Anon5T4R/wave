@@ -68,8 +68,8 @@ class LoginView extends StatelessWidget {
                       prefixIcon: const Icon(Icons.account_box_outlined),
                       errorText: controller.usernameError,
                       errorStyle: const TextStyle(color: Colors.orange),
-                      hintText: '@username:domain',
-                      labelText: L10n.of(context).matrixId,
+                      hintText: 'maria',
+                      labelText: 'Login',
                     ),
                   ),
                 ),
@@ -122,14 +122,11 @@ class LoginView extends StatelessWidget {
                 if (homeserver != null)
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 24.0),
-                    child: TextButton(
-                      onPressed: controller.loading
-                          ? () {}
-                          : controller.passwordForgotten,
-                      style: TextButton.styleFrom(
-                        foregroundColor: theme.colorScheme.error,
-                      ),
-                      child: Text(L10n.of(context).passwordForgotten),
+                    // O nosso servidor não manda e-mail: senha nova só com o dono.
+                    child: Text(
+                      'Esqueceu a senha? Fale com quem criou a sua conta.',
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall,
                     ),
                   ),
                 const SizedBox(height: 16),
