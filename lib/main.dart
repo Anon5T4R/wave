@@ -4,11 +4,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'dart:async';
+import 'dart:io';
 import 'dart:isolate';
 import 'dart:ui';
 
 import 'package:collection/collection.dart';
 import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/utils/atalho_de_casa.dart';
 import 'package:fluffychat/utils/client_manager.dart';
 import 'package:fluffychat/utils/error_reporter.dart';
 import 'package:fluffychat/utils/ligacao_propria.dart';
@@ -66,6 +68,13 @@ void main(List<String> args) => runZonedGuarded(() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   final store = await AppSettings.init();
+  if (!kIsWeb) {
+    AtalhoDeCasa.enderecos = AppSettings.casaDoServidor.value
+        .split(',')
+        .where((e) => e.contains(':'))
+        .toList();
+    HttpOverrides.global = AtalhoDeCasa();
+  }
   Logs().i('Welcome to ${AppSettings.applicationName.value} <3');
 
   kEnableMatrixSdkBenchmarks = AppSettings.benchmarksInLogs.value;

@@ -14,6 +14,8 @@ aqui=$(cd "$(dirname "$0")/.." && pwd)
 origem=${WAVE_APPS:-/mnt/c/ServidorHame/wave-apps}
 destino=${WAVE_DESTINO:-/srv/servidor/chat-app/app}
 notas=${1:-}
+# endereço do servidor na rede de casa, para o atalho de casa do app (utils/atalho_de_casa.dart)
+casa=${WAVE_CASA:-$(hostname -I | tr ' ' '\n' | grep -m1 '^192\.168\.'):8448}
 numero=$(sed -n 's/^const numeroDaVersao = \([0-9]*\);.*/\1/p' "$aqui/lib/config/versao_wave.dart")
 nome=$(sed -n 's/^version: \(.*\)+.*/\1/p' "$aqui/pubspec.yaml" | tr -d '\r')
 [ -n "$numero" ] || { echo "não achei numeroDaVersao"; exit 1; }
@@ -37,10 +39,10 @@ for chave in "${!arquivos[@]}"; do
   tamanho=$(stat -c %s "$destino/$publicado")
   json+="${json:+,}\"$chave\":{\"nome\":\"$publicado\",\"sha256\":\"$soma\",\"tamanho\":$tamanho}"
 done
-python3 - "$destino/versao.json" "$numero" "$nome" "$notas" "{$json}" <<'PY'
+python3 - "$destino/versao.json" "$numero" "$nome" "$notas" "{$json}" "$casa" <<'PY'
 import json, os, sys
-caminho, numero, nome, notas, arquivos = sys.argv[1:]
-dados = {"numero": int(numero), "nome": nome, "notas": notas, "arquivos": json.loads(arquivos)}
+caminho, numero, nome, notas, arquivos, casa = sys.argv[1:]
+dados = {"numero": int(numero), "nome": nome, "notas": notas, "casa": [casa], "arquivos": json.loads(arquivos)}
 with open(caminho + ".parte", "w", encoding="utf-8") as f:
     json.dump(dados, f, ensure_ascii=False, indent=1)
 os.replace(caminho + ".parte", caminho)

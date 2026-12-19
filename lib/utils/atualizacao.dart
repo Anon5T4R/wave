@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
+import 'package:fluffychat/utils/atalho_de_casa.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/config/versao_wave.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
@@ -68,6 +69,11 @@ abstract class Atualizacao {
     if (resposta.statusCode != 200) throw 'HTTP ${resposta.statusCode}';
     final versao =
         jsonDecode(utf8.decode(resposta.bodyBytes)) as Map<String, Object?>;
+    final casa = versao['casa'];
+    if (casa is List && casa.every((e) => e is String && e.contains(':'))) {
+      AtalhoDeCasa.enderecos = casa.cast<String>();
+      await AppSettings.casaDoServidor.setItem(casa.join(','));
+    }
     if (!context.mounted) return;
     if ((versao['numero'] as int) <= numeroDaVersao) {
       if (pedida) {

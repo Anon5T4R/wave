@@ -27,6 +27,7 @@ Só quando interessa: correção de segurança, falha que nos atinge (mensagem q
 | `lib/config/versao_wave.dart` | `numeroDaVersao`, o número que o atualizador compara |
 | `lib/utils/atualizacao.dart` | Atualização pelo próprio app (lê `versao.json`, baixa, confere, instala) |
 | `lib/utils/ligacao_propria.dart` | Ligação própria com o servidor para avisar sem Google |
+| `lib/utils/atalho_de_casa.dart` | Atalho de casa: em casa liga direto no servidor pelo endereço local (`HttpOverrides` global) |
 | `lib/pages/settings_notifications/avisos_no_celular.dart` | Guia de notificações, bateria e início automático |
 | `android/.../LigacaoService.kt`, `LigacaoCanal.kt`, `Instalador.kt` | Serviço em primeiro plano, canal com o Dart, instalador do APK |
 | `assets/temas/` | Imagens dos temas |
@@ -42,7 +43,7 @@ Só quando interessa: correção de segurança, falha que nos atinge (mensagem q
 | `android/.../MainActivity.kt` | Uma linha: `LigacaoCanal.registra(...)` |
 | `lib/config/app_config.dart` | `pushNotificationsAppId` e o identificador do canal |
 | `lib/config/setting_keys.dart` | Nome Wave, servidor da família como padrão e fixo, texto de boas-vindas, relatório de erro e busca de atualização deles desligados; chaves `wave.*` dos temas, avisos e atualização |
-| `lib/main.dart` | Sobe `LigacaoPropria` no lugar do serviço de push deles |
+| `lib/main.dart` | Sobe `LigacaoPropria` no lugar do serviço de push deles; liga o `AtalhoDeCasa` logo depois de `AppSettings.init()` |
 | `lib/utils/background_push.dart` | Se a ligação própria está ativa, usa ela e abre o guia; não mostra o aviso de "sem Google" |
 | `lib/widgets/matrix.dart` | Uma linha: `LigacaoPropria.mudaTela(foreground)` |
 | `lib/pages/chat_list/chat_list.dart` | Chama `Atualizacao.confere` no lugar do `UpdateNotifier` deles |

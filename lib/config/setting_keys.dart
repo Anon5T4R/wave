@@ -29,6 +29,9 @@ enum AppSettings<T> {
   atualizacaoAdiada<int>('wave.atualizacao_adiada', 0),
   guiaDeAvisosVisto<bool>('wave.guia_de_avisos_visto', false),
   inicioAutomaticoVisto<bool>('wave.inicio_automatico_visto', false),
+  // Endereços do servidor na rede de casa ("ip:porta", separados por vírgula);
+  // o versao.json do servidor atualiza. Ver utils/atalho_de_casa.dart.
+  casaDoServidor<String>('wave.casa', '192.168.0.3:8448'),
   unifiedPushRegistered<bool>('chat.fluffy.unifiedpush.registered', false),
   unifiedPushEndpoint<String>('chat.fluffy.unifiedpush.endpoint', ''),
   pushNotificationsGatewayUrl<String>(
@@ -41,7 +44,7 @@ enum AppSettings<T> {
   ),
   renderHtml<bool>('chat.fluffy.renderHtml', true),
   fontSizeFactor<double>('chat.fluffy.font_size_factor', 1.0),
-  hideRedactedEvents<bool>('chat.fluffy.hideRedactedEvents', false),
+  hideRedactedEvents<bool>('chat.fluffy.hideRedactedEvents', true),
   hideUnknownEvents<bool>('chat.fluffy.hideUnknownEvents', true),
   autoplayImages<bool>('chat.fluffy.autoplay_images', true),
   sendTypingNotifications<bool>('chat.fluffy.send_typing_notifications', true),
