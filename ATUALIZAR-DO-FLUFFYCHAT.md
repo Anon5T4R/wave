@@ -27,6 +27,9 @@ Só quando interessa: correção de segurança, falha que nos atinge (mensagem q
 | `lib/config/versao_wave.dart` | `numeroDaVersao`, o número que o atualizador compara |
 | `lib/utils/atualizacao.dart` | Atualização pelo próprio app (lê `versao.json`, baixa, confere, instala) |
 | `lib/utils/ligacao_propria.dart` | Ligação própria com o servidor para avisar sem Google |
+| `lib/config/themes.dart` | Barra de botões do Android transparente (`systemNavigationBarColor`, `systemNavigationBarContrastEnforced: false`) |
+| `android/app/src/main/res/values*/styles.xml` | `navigationBarColor` transparente e `enforceNavigationBarContrast` falso |
+| `lib/pages/chat_list/chat_list_item.dart` | Prévia vazia quando a última mensagem foi apagada e "ocultar apagadas" está ligado |
 | `lib/utils/atalho_de_casa.dart` | Atalho de casa: em casa liga direto no servidor pelo endereço local (`HttpOverrides` global) |
 | `lib/pages/settings_notifications/avisos_no_celular.dart` | Guia de notificações, bateria e início automático |
 | `android/.../LigacaoService.kt`, `LigacaoCanal.kt`, `Instalador.kt` | Serviço em primeiro plano, canal com o Dart, instalador do APK |

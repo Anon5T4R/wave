@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/pages/chat_list/active_call_indicator.dart';
 import 'package:fluffychat/pages/chat_list/unread_bubble.dart';
@@ -342,6 +343,11 @@ class ChatListItem extends StatelessWidget {
                                   body,
                                 );
                               }
+                              // Wave: mensagem apagada não aparece na prévia
+                              if (lastEvent?.redacted == true &&
+                                  AppSettings.hideRedactedEvents.value) {
+                                body = '';
+                              }
                               return Text(
                                 room.membership == Membership.invite
                                     ? room
@@ -361,7 +367,9 @@ class ChatListItem extends StatelessWidget {
                                 maxLines: room.notificationCount >= 1 ? 2 : 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                  decoration: room.lastEvent?.redacted == true
+                                  decoration:
+                                      room.lastEvent?.redacted == true &&
+                                          !AppSettings.hideRedactedEvents.value
                                       ? TextDecoration.lineThrough
                                       : null,
                                 ),

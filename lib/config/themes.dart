@@ -96,7 +96,9 @@ abstract class FluffyThemes {
           statusBarIconBrightness: brightness.reversed,
           statusBarBrightness: brightness,
           systemNavigationBarIconBrightness: brightness.reversed,
-          systemNavigationBarColor: colorScheme.surface,
+          // Wave: barra de botões do Android transparente, sem a faixa clara
+          systemNavigationBarColor: Colors.transparent,
+          systemNavigationBarContrastEnforced: false,
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
