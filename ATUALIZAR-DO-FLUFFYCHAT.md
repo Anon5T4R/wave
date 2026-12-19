@@ -32,6 +32,8 @@ Só quando interessa: correção de segurança, falha que nos atinge (mensagem q
 | `lib/pages/chat_list/chat_list_item.dart` | Prévia vazia quando a última mensagem foi apagada e "ocultar apagadas" está ligado |
 | `lib/utils/account_config.dart` | Campo `listWallpaperUrl` (`wave_list_wallpaper_url`): fundo próprio da lista de conversas |
 | `lib/pages/settings_style/*` | Botão "Fundo da lista de conversas" (`setListWallpaper`, `deleteListWallpaper`); apagar o fundo da conversa preserva o da lista |
+| `windows/runner/flutter_window.cpp` | Bandeja: `WM_CLOSE` esconde a janela, ícone ao lado do relógio abre ou sai, `WM_ENDSESSION` encerra (instalador, desligar) |
+| `windows/runner/main.cpp` | Uma janela só: mutex `WaveUmaJanelaSo`; abrir de novo mostra a janela existente |
 | `lib/utils/atalho_de_casa.dart` | Atalho de casa: em casa liga direto no servidor pelo endereço local (`HttpOverrides` global) |
 | `lib/pages/settings_notifications/avisos_no_celular.dart` | Guia de notificações, bateria e início automático |
 | `android/.../LigacaoService.kt`, `LigacaoCanal.kt`, `Instalador.kt` | Serviço em primeiro plano, canal com o Dart, instalador do APK |
