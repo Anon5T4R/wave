@@ -224,7 +224,7 @@ class FundoDoTema extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final config = Matrix.of(context).client.applicationAccountConfig;
-    final fundo = config.wallpaperUrl;
+    final fundo = config.listWallpaperUrl ?? config.wallpaperUrl;
     if (fundo == null) return child;
     return Stack(
       children: [

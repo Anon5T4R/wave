@@ -27,6 +27,8 @@ extension ApplicationAccountConfigExtension on Client {
         wallpaperOpacity:
             config.wallpaperOpacity ?? currentConfig.wallpaperOpacity,
         wallpaperBlur: config.wallpaperBlur ?? currentConfig.wallpaperBlur,
+        listWallpaperUrl:
+            config.listWallpaperUrl ?? currentConfig.listWallpaperUrl,
       ).toJson(),
     );
   }
@@ -37,10 +39,14 @@ class ApplicationAccountConfig {
   final double? wallpaperOpacity;
   final double? wallpaperBlur;
 
+  /// Wave: fundo próprio da lista de conversas. Nulo = usa o da conversa.
+  final Uri? listWallpaperUrl;
+
   const ApplicationAccountConfig({
     this.wallpaperUrl,
     this.wallpaperOpacity,
     this.wallpaperBlur,
+    this.listWallpaperUrl,
   });
 
   static double _sanitizedOpacity(double? opacity) {
@@ -58,11 +64,15 @@ class ApplicationAccountConfig {
           json.tryGet<double>('wallpaper_opacity'),
         ),
         wallpaperBlur: json.tryGet<double>('wallpaper_blur'),
+        listWallpaperUrl: json['wave_list_wallpaper_url'] is String
+            ? Uri.tryParse(json['wave_list_wallpaper_url'])
+            : null,
       );
 
   Map<String, dynamic> toJson() => {
     'wallpaper_url': wallpaperUrl?.toString(),
     'wallpaper_opacity': wallpaperOpacity,
     'wallpaper_blur': wallpaperBlur,
+    'wave_list_wallpaper_url': listWallpaperUrl?.toString(),
   };
 }

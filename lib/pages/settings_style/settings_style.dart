@@ -158,9 +158,51 @@ class SettingsStyleController extends State<SettingsStyle> {
 
   void deleteChatWallpaper() => showFutureLoadingDialog(
     context: context,
-    future: () => Matrix.of(context).client.setApplicationAccountConfig(
-      const ApplicationAccountConfig(wallpaperUrl: null, wallpaperBlur: null),
-    ),
+    future: () {
+      final client = Matrix.of(context).client;
+      return client.setApplicationAccountConfig(
+        ApplicationAccountConfig(
+          listWallpaperUrl: client.applicationAccountConfig.listWallpaperUrl,
+        ),
+      );
+    },
+  );
+
+  /// Wave: fundo próprio da lista de conversas.
+  Future<void> setListWallpaper() async {
+    final client = Matrix.of(context).client;
+    final picked = await selectFiles(context, type: FileType.image);
+    final pickedFile = picked.firstOrNull;
+    if (pickedFile == null) return;
+    if (!mounted) return;
+
+    await showFutureLoadingDialog(
+      context: context,
+      future: () async {
+        final url = await client.uploadContent(
+          await pickedFile.readAsBytes(),
+          filename: pickedFile.name,
+        );
+        await client.updateApplicationAccountConfig(
+          ApplicationAccountConfig(listWallpaperUrl: url),
+        );
+      },
+    );
+  }
+
+  void deleteListWallpaper() => showFutureLoadingDialog(
+    context: context,
+    future: () {
+      final client = Matrix.of(context).client;
+      final atual = client.applicationAccountConfig;
+      return client.setApplicationAccountConfig(
+        ApplicationAccountConfig(
+          wallpaperUrl: atual.wallpaperUrl,
+          wallpaperOpacity: atual.wallpaperOpacity,
+          wallpaperBlur: atual.wallpaperBlur,
+        ),
+      );
+    },
   );
 
   ThemeMode get currentTheme => ThemeController.of(context).themeMode;

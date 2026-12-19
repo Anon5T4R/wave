@@ -314,6 +314,39 @@ class SettingsStyleView extends StatelessWidget {
                               onPressed: controller.deleteChatWallpaper,
                             ),
                     ),
+                    // Wave: fundo próprio da lista de conversas
+                    ListTile(
+                      title: TextButton.icon(
+                        style: TextButton.styleFrom(
+                          backgroundColor: theme.colorScheme.secondaryContainer,
+                          foregroundColor:
+                              theme.colorScheme.onSecondaryContainer,
+                        ),
+                        onPressed: controller.setListWallpaper,
+                        icon: const Icon(Icons.wallpaper_outlined),
+                        label: Text(
+                          Localizations.localeOf(context).languageCode == 'pt'
+                              ? 'Fundo da lista de conversas'
+                              : 'Chat list wallpaper',
+                        ),
+                      ),
+                      subtitle: accountConfig.listWallpaperUrl != null
+                          ? null
+                          : Text(
+                              Localizations.localeOf(context).languageCode ==
+                                      'pt'
+                                  ? 'Sem um próprio, a lista usa o fundo da conversa.'
+                                  : 'Without its own, the list uses the chat wallpaper.',
+                              textAlign: TextAlign.center,
+                            ),
+                      trailing: accountConfig.listWallpaperUrl == null
+                          ? null
+                          : IconButton(
+                              icon: const Icon(Icons.delete_outlined),
+                              color: theme.colorScheme.error,
+                              onPressed: controller.deleteListWallpaper,
+                            ),
+                    ),
                     if (accountConfig.wallpaperUrl != null) ...[
                       ListTile(title: Text(L10n.of(context).opacity)),
                       Slider.adaptive(
