@@ -25,6 +25,10 @@ enum AppSettings<T> {
   audioRecordingBitRate<int>('audioRecordingBitRate', 64000),
   audioRecordingSamplingRate<int>('audioRecordingSamplingRate', 48000),
   showNoGoogle<bool>('chat.fluffy.show_no_google', false),
+  ligacaoPropria<bool>('wave.ligacao_propria', true),
+  atualizacaoAdiada<int>('wave.atualizacao_adiada', 0),
+  guiaDeAvisosVisto<bool>('wave.guia_de_avisos_visto', false),
+  inicioAutomaticoVisto<bool>('wave.inicio_automatico_visto', false),
   unifiedPushRegistered<bool>('chat.fluffy.unifiedpush.registered', false),
   unifiedPushEndpoint<String>('chat.fluffy.unifiedpush.endpoint', ''),
   pushNotificationsGatewayUrl<String>(

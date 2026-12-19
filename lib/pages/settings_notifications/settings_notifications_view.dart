@@ -6,8 +6,10 @@
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/pages/settings_notifications/avisos_no_celular.dart';
 import 'package:fluffychat/pages/settings_notifications/push_rule_extensions.dart';
 import 'package:fluffychat/utils/background_push.dart';
+import 'package:fluffychat/utils/ligacao_propria.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:fluffychat/utils/push_helper.dart';
 import 'package:fluffychat/widgets/layouts/max_width_body.dart';
@@ -75,6 +77,10 @@ class SettingsNotificationsView extends StatelessWidget {
                       title: L10n.of(context).playSoundOnNotification,
                       setting: AppSettings.webNotificationSound,
                     ),
+                  if (LigacaoPropria.suportada) ...[
+                    const AvisosNoCelular(),
+                    Divider(color: theme.dividerColor),
+                  ],
                   if (pushRules != null)
                     for (final category in pushCategories) ...[
                       ListTile(
@@ -136,7 +142,8 @@ class SettingsNotificationsView extends StatelessWidget {
                       Divider(color: theme.dividerColor),
                     ],
 
-                  if (pushService?.firebaseEnabled != true)
+                  if (pushService?.firebaseEnabled != true &&
+                      !LigacaoPropria.suportada)
                     ListTile(
                       title: Text(L10n.of(context).buildDoesNotSupportFirebase),
                       leading: Icon(

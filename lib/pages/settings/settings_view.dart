@@ -6,6 +6,7 @@
 import 'package:async/async.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/l10n/l10n.dart';
+import 'package:fluffychat/utils/atualizacao.dart';
 import 'package:fluffychat/utils/fluffy_share.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:fluffychat/widgets/avatar.dart';
@@ -252,6 +253,7 @@ class SettingsView extends StatelessWidget {
               title: Text(L10n.of(context).privacy),
               onTap: () => launchUrlString(AppSettings.privacyPolicy.value),
             ),
+            const ProcurarAtualizacao(),
             ListTile(
               leading: const Icon(Icons.info_outline_rounded),
               title: Text(L10n.of(context).about),

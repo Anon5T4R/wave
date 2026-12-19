@@ -14,6 +14,8 @@ import 'dart:ui';
 //<GOOGLE_SERVICES>import 'package:fcm_shared_isolate/fcm_shared_isolate.dart';
 import 'package:fluffychat/l10n/l10n.dart';
 import 'package:fluffychat/main.dart';
+import 'package:fluffychat/pages/settings_notifications/avisos_no_celular.dart';
+import 'package:fluffychat/utils/ligacao_propria.dart';
 import 'package:fluffychat/utils/notification_background_handler.dart';
 import 'package:fluffychat/utils/push_helper.dart';
 import 'package:fluffychat/widgets/fluffy_chat_app.dart';
@@ -264,6 +266,16 @@ class BackgroundPush {
   static bool _wentToRoomOnStartup = false;
 
   Future<void> setupPush(BuildContext context) async {
+    if (LigacaoPropria.ativa) {
+      await LigacaoPropria.inicia(
+        clientes: () => clients,
+        salaAberta: () => matrix?.activeRoomId,
+        telaAberta: true,
+      );
+      openRoomFromNotification();
+      if (context.mounted) await mostraGuiaDeAvisos(context);
+      return;
+    }
     if (PlatformInfos.isAndroid &&
         (await UnifiedPush.getDistributors()).isNotEmpty &&
         context.mounted) {
@@ -318,7 +330,8 @@ class BackgroundPush {
   }
 
   Future<void> _noFcmWarning() async {
-    if (matrix == null) {
+    // Quem desligou os avisos fez isso de propósito.
+    if (matrix == null || LigacaoPropria.suportada) {
       return;
     }
     if (AppSettings.showNoGoogle.value) {

@@ -71,3 +71,5 @@ Name: "{autodesktop}\Wave"; Filename: "{app}\wave.exe"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\wave.exe"; Description: "{cm:LaunchProgram,Wave}"; Flags: nowait postinstall skipifsilent
+; Atualização pelo próprio app (instalador chamado com /SILENT): abre o Wave de novo.
+Filename: "{app}\wave.exe"; Flags: nowait; Check: WizardSilent

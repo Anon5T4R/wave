@@ -32,6 +32,7 @@ class MainActivity : FlutterFragmentActivity() {
         var engine: FlutterEngine? = null
         fun provideEngine(context: Context): FlutterEngine {
             val eng = engine ?: FlutterEngine(context, emptyArray(), true, false)
+                .also { LigacaoCanal.registra(it, context.applicationContext) }
             engine = eng
             return eng
         }

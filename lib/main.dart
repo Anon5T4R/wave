@@ -11,6 +11,7 @@ import 'package:collection/collection.dart';
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/utils/client_manager.dart';
 import 'package:fluffychat/utils/error_reporter.dart';
+import 'package:fluffychat/utils/ligacao_propria.dart';
 import 'package:fluffychat/utils/notification_background_handler.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:fluffychat/utils/start_push_foreground_service.dart';
@@ -83,7 +84,9 @@ void main(List<String> args) => runZonedGuarded(() async {
   // currently only supported on Android.
   if (PlatformInfos.isAndroid &&
       AppLifecycleState.detached == WidgetsBinding.instance.lifecycleState) {
-    await ForegroundServices.startService('background_push');
+    if (!LigacaoPropria.ativa) {
+      await ForegroundServices.startService('background_push');
+    }
 
     final clients = await ClientManager.getClients(store: store);
 
@@ -96,6 +99,7 @@ void main(List<String> args) => runZonedGuarded(() async {
     // In the background fetch mode we do not want to waste ressources with
     // starting the Flutter engine but process incoming push notifications.
     BackgroundPush.clientOnly(clients);
+    await LigacaoPropria.inicia(clientes: () => clients, telaAberta: false);
     // To start the flutter engine afterwards we add an custom observer.
     WidgetsBinding.instance.addObserver(AppStarter(clients, store));
     Logs().i(
@@ -173,6 +177,7 @@ class AppStarter with WidgetsBindingObserver {
       client.backgroundSync = true;
       client.syncPresence = PresenceType.online;
     }
+    LigacaoPropria.mudaTela(true);
     startGui(clients, store);
     // We must make sure that the GUI is only started once.
     guiStarted = true;

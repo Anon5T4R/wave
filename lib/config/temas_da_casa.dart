@@ -2,7 +2,12 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'dart:ui';
+
 import 'package:fluffychat/config/app_config.dart';
+import 'package:fluffychat/utils/account_config.dart';
+import 'package:fluffychat/widgets/matrix.dart';
+import 'package:fluffychat/widgets/mxc_image.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Um tema pronto do app. `fundo` nulo quer dizer sem imagem nas conversas.
@@ -207,4 +212,47 @@ class _EscolheCorDialogState extends State<EscolheCorDialog> {
       ),
     ],
   );
+}
+
+/// Põe o papel de parede escolhido atrás da lista de conversas, mais apagado
+/// que dentro da conversa para os nomes continuarem fáceis de ler.
+class FundoDoTema extends StatelessWidget {
+  final Widget child;
+
+  const FundoDoTema({required this.child, super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final config = Matrix.of(context).client.applicationAccountConfig;
+    final fundo = config.wallpaperUrl;
+    if (fundo == null) return child;
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: Opacity(
+            opacity: (config.wallpaperOpacity ?? 0.5) * 0.6,
+            child: ImageFiltered(
+              imageFilter: ImageFilter.blur(
+                sigmaX: config.wallpaperBlur ?? 0.0,
+                sigmaY: config.wallpaperBlur ?? 0.0,
+              ),
+              // A imagem só cobre a tela inteira se souber o tamanho dela.
+              child: LayoutBuilder(
+                builder: (context, espaco) => MxcImage(
+                  cacheKey: fundo.toString(),
+                  uri: fundo,
+                  fit: BoxFit.cover,
+                  width: espaco.maxWidth,
+                  height: espaco.maxHeight,
+                  isThumbnail: false,
+                  placeholder: (_) => const SizedBox.shrink(),
+                ),
+              ),
+            ),
+          ),
+        ),
+        child,
+      ],
+    );
+  }
 }

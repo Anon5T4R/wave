@@ -5,6 +5,7 @@
 
 import 'package:fluffychat/config/app_config.dart';
 import 'package:fluffychat/config/setting_keys.dart';
+import 'package:fluffychat/config/temas_da_casa.dart';
 import 'package:fluffychat/config/themes.dart';
 import 'package:fluffychat/pages/chat_list/chat_list.dart';
 import 'package:fluffychat/pages/chat_list/navigation_rail.dart';
@@ -88,7 +89,7 @@ class ChatListView extends StatelessWidget {
                     color: oneColumnSpacesMode
                         ? Theme.of(context).colorScheme.surface
                         : null,
-                    child: ChatListViewBody(controller),
+                    child: FundoDoTema(child: ChatListViewBody(controller)),
                   ),
                 ),
                 floatingActionButton:
