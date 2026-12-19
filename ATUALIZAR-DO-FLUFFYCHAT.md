@@ -112,7 +112,7 @@ Antes de compilar, três conferências rápidas dizem se alguma mudança nossa s
 
 1. `git diff --name-status <tag nova> HEAD` tem de listar todos os arquivos das tabelas acima. Arquivo das tabelas que não aparece voltou ao original deles.
 2. `git grep -n "Wave:" -- lib windows android ':!lib/l10n'` tem de achar marcas em nove arquivos: `themes.dart`, `chat_list_item.dart`, `account_config.dart`, `settings_style.dart`, `settings_style_view.dart`, os dois `styles.xml`, `flutter_window.cpp` e `main.cpp`.
-3. `git grep -n "FluffyChat" -- lib/l10n/intl_pt_BR.arb lib/config/setting_keys.dart` não pode achar nada que apareça na tela.
+3. `git grep -n "FluffyChat" -- lib/l10n/intl_pt_BR.arb lib/config/setting_keys.dart` não pode achar nada que apareça na tela. É normal achar a linha da licença no topo do `setting_keys.dart` e nomes de chave como `newMessageInFluffyChat`; o que vale é o texto à direita dos dois-pontos.
 
 ## Gerar os instaladores
 
