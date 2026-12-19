@@ -2540,7 +2540,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "passphraseLengthRequirement": "Vismaz 12 rakstzīmes gara.",
+    "passphraseLengthRequirement": "Vismaz 8 rakstzīmes gara.",
     "@passphraseLengthRequirement": {
         "type": "String",
         "placeholders": {}

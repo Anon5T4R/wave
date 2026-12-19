@@ -2672,7 +2672,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "passphraseLengthRequirement": "Хаця б 12 сімвалаў.",
+    "passphraseLengthRequirement": "Хаця б 8 сімвалаў.",
     "@passphraseLengthRequirement": {
         "type": "String",
         "placeholders": {}

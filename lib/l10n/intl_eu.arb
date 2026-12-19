@@ -2550,7 +2550,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "passphraseLengthRequirement": "Gutxienez 12 karaktere behar ditu.",
+    "passphraseLengthRequirement": "Gutxienez 8 karaktere behar ditu.",
     "@passphraseLengthRequirement": {
         "type": "String",
         "placeholders": {}

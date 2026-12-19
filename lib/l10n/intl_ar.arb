@@ -2572,7 +2572,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "passphraseLengthRequirement": "يجب ألا يقل طولها عن 12 حرفًا.",
+    "passphraseLengthRequirement": "يجب ألا يقل طولها عن 8 حرفًا.",
     "@passphraseLengthRequirement": {
         "type": "String",
         "placeholders": {}

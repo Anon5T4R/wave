@@ -2598,7 +2598,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "passphraseLengthRequirement": "Minst 12 tegn langt.",
+    "passphraseLengthRequirement": "Minst 8 tegn langt.",
     "@passphraseLengthRequirement": {
         "type": "String",
         "placeholders": {}

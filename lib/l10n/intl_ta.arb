@@ -2654,7 +2654,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "passphraseLengthRequirement": "குறைந்தது 12 எழுத்துகள் நீளம்.",
+    "passphraseLengthRequirement": "குறைந்தது 8 எழுத்துகள் நீளம்.",
     "@passphraseLengthRequirement": {
         "type": "String",
         "placeholders": {}

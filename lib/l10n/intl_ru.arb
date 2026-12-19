@@ -2587,7 +2587,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "passphraseLengthRequirement": "Хотя-бы 12 символов.",
+    "passphraseLengthRequirement": "Хотя-бы 8 символов.",
     "@passphraseLengthRequirement": {
         "type": "String",
         "placeholders": {}

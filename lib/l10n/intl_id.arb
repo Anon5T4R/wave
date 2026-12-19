@@ -2611,7 +2611,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "passphraseLengthRequirement": "Panjang minimal 12 karakter.",
+    "passphraseLengthRequirement": "Panjang minimal 8 karakter.",
     "@passphraseLengthRequirement": {
         "type": "String",
         "placeholders": {}

@@ -2612,7 +2612,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "passphraseLengthRequirement": "Co najmniej 12 znaków.",
+    "passphraseLengthRequirement": "Co najmniej 8 znaków.",
     "@passphraseLengthRequirement": {
         "type": "String",
         "placeholders": {}

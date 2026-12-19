@@ -2610,7 +2610,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "passphraseLengthRequirement": "长度至少 12 个字符。",
+    "passphraseLengthRequirement": "长度至少 8 个字符。",
     "@passphraseLengthRequirement": {
         "type": "String",
         "placeholders": {}

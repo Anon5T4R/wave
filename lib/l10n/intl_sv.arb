@@ -2593,7 +2593,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "passphraseLengthRequirement": "Åtminstone 12 tecken långt.",
+    "passphraseLengthRequirement": "Åtminstone 8 tecken långt.",
     "@passphraseLengthRequirement": {
         "type": "String",
         "placeholders": {}

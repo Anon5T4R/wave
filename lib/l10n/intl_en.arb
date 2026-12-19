@@ -2676,7 +2676,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "passphraseLengthRequirement": "At least 12 characters long.",
+    "passphraseLengthRequirement": "At least 8 characters long.",
     "@passphraseLengthRequirement": {
         "type": "String",
         "placeholders": {}

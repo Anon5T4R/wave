@@ -2631,7 +2631,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "passphraseLengthRequirement": "Vähemalt 12 tähemärki pikk.",
+    "passphraseLengthRequirement": "Vähemalt 8 tähemärki pikk.",
     "@passphraseLengthRequirement": {
         "type": "String",
         "placeholders": {}

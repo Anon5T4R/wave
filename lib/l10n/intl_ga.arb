@@ -2618,7 +2618,7 @@
         "type": "String",
         "placeholders": {}
     },
-    "passphraseLengthRequirement": "12 charachtar ar a laghad ar fhad.",
+    "passphraseLengthRequirement": "8 charachtar ar a laghad ar fhad.",
     "@passphraseLengthRequirement": {
         "type": "String",
         "placeholders": {}
