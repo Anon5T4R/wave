@@ -18,7 +18,7 @@ AppVersion={#AppVersion}
 AppVerName=Wave {#AppVersion}
 AppPublisher=Wave (baseado no FluffyChat)
 AppPublisherURL=https://fluffychat.im
-AppSupportURL=https://github.com/krille-chan/fluffychat/issues
+AppSupportURL=https://taylorserver.com.br
 AppUpdatesURL=https://taylorserver.com.br
 VersionInfoVersion={#AppVersion}
 ; Per-user installation into %LOCALAPPDATA%\Programs, so that neither the
