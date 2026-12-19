@@ -5,6 +5,24 @@ SPDX-FileCopyrightText: 2019-Present Contributors to FluffyChat
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
+# Wave
+
+Wave é uma versão modificada do [FluffyChat](https://github.com/krille-chan/fluffychat) (v2.11.6), feita para um servidor Matrix particular de família. Licença AGPL-3.0-or-later, a mesma do original.
+
+O que muda em relação ao FluffyChat:
+
+- nome, ícone e temas próprios, com papel de parede;
+- servidor fixo, entrada só com login e senha;
+- avisos de mensagem no Android sem serviços do Google, por uma ligação própria com o servidor;
+- atualização pelo próprio app a partir do servidor da casa;
+- tradução brasileira completa.
+
+A lista de arquivos alterados está em [ATUALIZAR-DO-FLUFFYCHAT.md](ATUALIZAR-DO-FLUFFYCHAT.md). Este projeto não tem ligação com os autores do FluffyChat; problemas do Wave não devem ser relatados a eles.
+
+O texto abaixo é o README original do FluffyChat.
+
+---
+
 <img src="https://raw.githubusercontent.com/krille-chan/fluffychat/refs/heads/main/assets/logo/img/banner.png">
 
 [FluffyChat](https://fluffychat.im) is an open source, nonprofit and cute [[matrix](https://matrix.org)] client written in [Flutter](https://flutter.dev). The goal of the app is to create an easy to use instant messenger which is open source and accessible for everyone.

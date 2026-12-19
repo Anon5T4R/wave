@@ -36,8 +36,7 @@ abstract class AppConfig {
   static const String windowsNotificationGuid =
       'b1f0a7d2-5c3e-4e0b-9a56-7d2f4c81e93a';
 
-  static const String sourceCodeUrl =
-      'https://github.com/krille-chan/fluffychat';
+  static const String sourceCodeUrl = 'https://github.com/Anon5T4R/wave';
   static const String supportUrl =
       'https://github.com/krille-chan/fluffychat/issues';
   static const String changelogUrl = 'https://fluffychat.im/changelog/';
