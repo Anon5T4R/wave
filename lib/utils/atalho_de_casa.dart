@@ -29,8 +29,9 @@ class AtalhoDeCasa extends HttpOverrides {
     final cliente = super.createHttpClient(context);
     cliente.connectionFactory = (uri, proxyHost, proxyPort) {
       if (proxyHost != null) return Socket.startConnect(proxyHost, proxyPort!);
-      if (!uri.isScheme('https'))
+      if (!uri.isScheme('https')) {
         return Socket.startConnect(uri.host, uri.port);
+      }
       final tentaCasa =
           uri.host == servidor &&
           uri.port == 443 &&

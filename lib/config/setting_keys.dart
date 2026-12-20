@@ -77,16 +77,19 @@ enum AppSettings<T> {
     'chat.fluffy.welcome_text',
     'O chat da família. Entre com o login e a senha que você recebeu.',
   ),
-  website<String>('chat.fluffy.website_url', 'https://fluffychat.im'),
+  website<String>(
+    'chat.fluffy.website_url',
+    'https://github.com/Anon5T4R/wave',
+  ),
   logoUrl<String>(
     'chat.fluffy.logo_url',
     'https://fluffychat.im/assets/favicon.png',
   ),
   privacyPolicy<String>(
     'chat.fluffy.privacy_policy_url',
-    'https://fluffychat.im/privacy',
+    'https://github.com/Anon5T4R/wave',
   ),
-  tos<String>('chat.fluffy.tos_url', 'https://fluffychat.im/tos'),
+  tos<String>('chat.fluffy.tos_url', 'https://github.com/Anon5T4R/wave'),
   sendTimelineEventTimeout<int>('chat.fluffy.send_timeline_event_timeout', 15),
   webNotificationSound<bool>('chat.fluffy.web_notification_sound', true),
   chatFilter<String>('chat.fluffy.chat_filter', 'allChats'),

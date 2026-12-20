@@ -44,13 +44,18 @@ As mudanças mais novas estão marcadas no código com um comentário `Wave:`. A
 
 | Arquivo | Mudança nossa |
 |---|---|
-| `lib/config/setting_keys.dart` | Nome `Wave`; servidor `chat.taylorserver.com.br` como padrão e fixo; texto de boas-vindas; relatório de erro e busca de atualização deles desligados; `hideRedactedEvents` com padrão `true`; chaves `wave.*` (`ligacaoPropria`, `atualizacaoAdiada`, `guiaDeAvisosVisto`, `inicioAutomaticoVisto`, `casaDoServidor`) |
-| `lib/config/app_config.dart` | `pushNotificationsAppId` e o identificador do canal |
+| `lib/config/setting_keys.dart` | Nome `Wave`; servidor `chat.taylorserver.com.br` como padrão e fixo; texto de boas-vindas; relatório de erro e busca de atualização deles desligados; `hideRedactedEvents` com padrão `true`; `website`, `privacyPolicy` e `tos` apontam para o nosso repositório; chaves `wave.*` (`ligacaoPropria`, `atualizacaoAdiada`, `guiaDeAvisosVisto`, `inicioAutomaticoVisto`, `casaDoServidor`) |
+| `lib/config/app_config.dart` | `pushNotificationsAppId` e o identificador do canal; `sourceCodeUrl`, `supportUrl` e `newIssueUrl` apontam para o nosso repositório |
 | `lib/l10n/intl_*.arb` (40) | "FluffyChat" virou "Wave" nos textos; `intl_pt_BR.arb` tem a tradução completa nossa |
 | `lib/pages/login/login_view.dart` | Campo "Login" simples; sem "esqueci a senha" (o servidor não manda e-mail) |
 | `lib/pages/bootstrap/view_model/bootstrap_view_model.dart` | Senha de segurança: 8 caracteres, qualquer símbolo |
 | `lib/pages/chat_list/client_chooser_button.dart` | Tirado o item "apoie o FluffyChat" |
 | `README.md` | Trecho nosso no começo |
+| `lib/pages/settings/settings_view.dart`, `lib/pages/intro/intro_page.dart` | Tirado o item "Privacidade", que abria o site do FluffyChat |
+| `lib/widgets/layouts/login_scaffold.dart` | Tirados "Site", "Ajuda" e "Privacidade" do rodapé da tela de entrada; fica só "Sobre" |
+| `lib/pages/chat/sticker_picker_dialog.dart`, `lib/pages/chat_encryption_settings/chat_encryption_settings_view.dart` | Tirados os botões que abriam tutoriais do FluffyChat (figurinhas e criptografia) |
+| `lib/utils/error_reporter.dart` | Tirado o botão "Reportar" da janela de erro (abria um chamado no GitHub deles) e a busca `_searchIssue`; fica "Copiar" |
+| `lib/utils/fluffy_share.dart` | Link de convite sem `?client=im.fluffychat` |
 | Ícones e logos (`android/.../res/`, `assets/logo/`, `app_icon.ico`; 40 arquivos) | Marca nossa; no conflito, fica sempre a nossa. Dois `drawable/ic_launcher_*.xml` deles foram apagados |
 
 **Avisos sem Google e atualização**
@@ -95,10 +100,11 @@ Apagado por nós: `lib/utils/show_update_snackbar.dart` (o atualizador deles). S
 ### Cuidados que não aparecem como conflito
 
 - **Textos novos deles** chegam em inglês e com "FluffyChat". Rodar de novo a troca do nome nos `.arb` e traduzir as chaves novas em `intl_pt_BR.arb`.
+- **Links deles que voltam**: toda versão nova pode trazer botão ou item novo que abre página do FluffyChat. Depois do merge, rodar `git grep -n -E "fluffychat\.im|ko-fi|krille" -- lib ':!lib/l10n'` e olhar cada uso. Hoje sobram só constantes sem uso ou fora de alcance em `app_config.dart` e `setting_keys.dart` (tutoriais, lista de servidores, gateway de push deles, que só valeria com Firebase), o caso `support` do `client_chooser_button.dart` (o item do menu foi tirado) e dois comentários.
 - **Textos nossos fora dos `.arb`**: atualização, avisos no celular, fundo da lista e menu da bandeja têm o português e o inglês escritos direto no código. Não dependem de `flutter gen-l10n` e não se perdem quando eles mexem nas traduções.
 - **O pacote Kotlin continua `chat.fluffy.fluffychat`** de propósito (só o `applicationId` mudou). Se eles moverem o `MainActivity.kt`, os nossos três arquivos Kotlin vão junto para a pasta nova.
 - **Push deles**: se mexerem em `background_push.dart` ou no início do app em `main.dart`, conferir que `LigacaoPropria` continua sendo chamada nos mesmos três pontos (início em segundo plano, início com tela, mudança de tela).
-- **Rede**: o atalho de casa vale para todo `HttpClient` do `dart:io`. Se eles trocarem a biblioteca de rede no Android por um cliente nativo, o atalho deixa de ser usado sem dar erro: o app funciona, mas volta a depender da internet em casa. Só o teste 7 do roteiro mostra isso.
+- **Rede**: o atalho de casa vale para todo `HttpClient` do `dart:io`. Se eles trocarem a biblioteca de rede no Android por um cliente nativo, o atalho deixa de ser usado sem dar erro: o app funciona, mas volta a depender da internet em casa. Só o teste 8 do roteiro mostra isso.
 - **Configuração da conta**: se eles mudarem `ApplicationAccountConfig` (campo novo, outro formato), recolocar `listWallpaperUrl` nos quatro pontos. O objeto é regravado inteiro ao salvar; sem o campo nosso no `toJson`, o fundo da lista some sempre que a pessoa mexe no fundo da conversa.
 - **Barra de botões do Android**: se eles passarem a definir o `systemOverlayStyle` em outro lugar, a faixa clara atrás dos botões volta. As duas linhas do `themes.dart` e os itens dos `styles.xml` têm de continuar valendo.
 - **Janela do Windows**: `flutter_window.cpp` e `main.cpp` vêm do modelo do Flutter e quase nunca mudam. Se mudarem, o nosso bloco do `MessageHandler` tem de ficar antes da chamada `HandleTopLevelWindowProc`. O `WM_ENDSESSION` não pode sair: sem ele o instalador não consegue fechar o Wave que está na bandeja e a atualização falha.
@@ -111,7 +117,7 @@ Apagado por nós: `lib/utils/show_update_snackbar.dart` (o atualizador deles). S
 Antes de compilar, três conferências rápidas dizem se alguma mudança nossa se perdeu:
 
 1. `git diff --name-status <tag nova> HEAD` tem de listar todos os arquivos das tabelas acima. Arquivo das tabelas que não aparece voltou ao original deles.
-2. `git grep -n "Wave:" -- lib windows android ':!lib/l10n'` tem de achar marcas em nove arquivos: `themes.dart`, `chat_list_item.dart`, `account_config.dart`, `settings_style.dart`, `settings_style_view.dart`, os dois `styles.xml`, `flutter_window.cpp` e `main.cpp`.
+2. `git grep -n "Wave:" -- lib windows android ':!lib/l10n'` tem de achar marcas em quinze arquivos: `settings_view.dart`, `intro_page.dart`, `login_scaffold.dart`, `sticker_picker_dialog.dart`, `chat_encryption_settings_view.dart`, `error_reporter.dart`, `themes.dart`, `chat_list_item.dart`, `account_config.dart`, `settings_style.dart`, `settings_style_view.dart`, os dois `styles.xml`, `flutter_window.cpp` e `main.cpp`.
 3. `git grep -n "FluffyChat" -- lib/l10n/intl_pt_BR.arb lib/config/setting_keys.dart` não pode achar nada que apareça na tela. É normal achar a linha da licença no topo do `setting_keys.dart` e nomes de chave como `newMessageInFluffyChat`; o que vale é o texto à direita dos dois-pontos.
 
 ## Gerar os instaladores
@@ -129,15 +135,16 @@ No emulador (`pixel9-a16`) com um servidor Tuwunel descartável:
 
 1. Entrar com uma conta de teste; o guia de avisos abre e os dois botões funcionam.
 2. Mensagem chega como notificação com o app em segundo plano, fora dos recentes e em repouso (`dumpsys deviceidle force-idle`).
-3. Com `versao.json` de número maior, o app oferece a atualização, baixa, confere e instala; depois disso os avisos continuam chegando. "Procurar atualização" aparece nas Configurações.
-4. Os três temas aplicam e o papel de parede cobre a lista de conversas.
-5. Na tela de estilo, escolher um fundo para a lista: a lista mostra o novo e a conversa mantém o dela. Apagar o da conversa não apaga o da lista, e o contrário também.
-6. Conversa criptografada entre duas contas: enviar texto, foto e áudio. Apagar uma mensagem: ela some da conversa e a prévia na lista fica vazia, sem "Redacted by".
-7. Atalho de casa: com o endereço do servidor de teste em `casa` no `versao.json`, o app conversa com a saída para a internet bloqueada; com um endereço que não responde, cai para o caminho normal.
-8. A barra dos três botões do Android fica transparente, sem faixa clara, na lista e dentro da conversa.
+3. Na tela de entrada, o rodapé só tem "Sobre"; nas Configurações não existe "Privacidade". Nenhum botão do app abre página do FluffyChat.
+4. Com `versao.json` de número maior, o app oferece a atualização, baixa, confere e instala; depois disso os avisos continuam chegando. "Procurar atualização" aparece nas Configurações.
+5. Os três temas aplicam e o papel de parede cobre a lista de conversas.
+6. Na tela de estilo, escolher um fundo para a lista: a lista mostra o novo e a conversa mantém o dela. Apagar o da conversa não apaga o da lista, e o contrário também.
+7. Conversa criptografada entre duas contas: enviar texto, foto e áudio. Apagar uma mensagem: ela some da conversa e a prévia na lista fica vazia, sem "Redacted by".
+8. Atalho de casa: com o endereço do servidor de teste em `casa` no `versao.json`, o app conversa com a saída para a internet bloqueada; com um endereço que não responde, cai para o caminho normal.
+9. A barra dos três botões do Android fica transparente, sem faixa clara, na lista e dentro da conversa.
 
 No Windows:
 
-9. Instalar por cima da versão anterior e abrir.
-10. Fechar no X: o Wave some da tela e fica o ícone ao lado do relógio. Clique esquerdo abre; clique direito mostra "Abrir o Wave" e "Sair". Abrir pelo atalho de novo mostra a mesma janela, sem segundo processo.
-11. Com o Wave na bandeja, a atualização pelo app instala e reabre.
+10. Instalar por cima da versão anterior e abrir.
+11. Fechar no X: o Wave some da tela e fica o ícone ao lado do relógio. Clique esquerdo abre; clique direito mostra "Abrir o Wave" e "Sair". Abrir pelo atalho de novo mostra a mesma janela, sem segundo processo.
+12. Com o Wave na bandeja, a atualização pelo app instala e reabre.

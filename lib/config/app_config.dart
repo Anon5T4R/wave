@@ -37,8 +37,7 @@ abstract class AppConfig {
       'b1f0a7d2-5c3e-4e0b-9a56-7d2f4c81e93a';
 
   static const String sourceCodeUrl = 'https://github.com/Anon5T4R/wave';
-  static const String supportUrl =
-      'https://github.com/krille-chan/fluffychat/issues';
+  static const String supportUrl = 'https://github.com/Anon5T4R/wave/issues';
   static const String changelogUrl = 'https://fluffychat.im/changelog/';
   static const String latestReleaseApiUrl =
       'https://api.github.com/repos/krille-chan/fluffychat/releases/latest';
@@ -50,7 +49,7 @@ abstract class AppConfig {
   static final Uri newIssueUrl = Uri(
     scheme: 'https',
     host: 'github.com',
-    path: '/krille-chan/fluffychat/issues/new',
+    path: '/Anon5T4R/wave/issues/new',
   );
 
   static final Uri homeserverList = Uri(

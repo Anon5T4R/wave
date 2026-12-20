@@ -6,9 +6,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
-import 'package:fluffychat/utils/atalho_de_casa.dart';
 import 'package:fluffychat/config/setting_keys.dart';
 import 'package:fluffychat/config/versao_wave.dart';
+import 'package:fluffychat/utils/atalho_de_casa.dart';
 import 'package:fluffychat/utils/platform_infos.dart';
 import 'package:fluffychat/widgets/adaptive_dialogs/show_ok_cancel_alert_dialog.dart';
 import 'package:flutter/foundation.dart';

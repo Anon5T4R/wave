@@ -11,7 +11,6 @@ import 'package:fluffychat/widgets/layouts/login_scaffold.dart';
 import 'package:fluffychat/widgets/matrix.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher_string.dart';
 
 class IntroPage extends StatelessWidget {
   final bool isLoading, hasPresetHomeserver;
@@ -62,17 +61,7 @@ class IntroPage extends StatelessWidget {
                   ],
                 ),
               ),
-              PopupMenuItem(
-                onTap: () => launchUrlString(AppSettings.privacyPolicy.value),
-                child: Row(
-                  mainAxisSize: .min,
-                  spacing: 12,
-                  children: [
-                    const Icon(Icons.privacy_tip_outlined),
-                    Text(L10n.of(context).privacy),
-                  ],
-                ),
-              ),
+              // Wave: sem o item "Privacidade", que abria o site do FluffyChat
               PopupMenuItem(
                 onTap: () => PlatformInfos.showDialog(context),
                 child: Row(
