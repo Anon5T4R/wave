@@ -29,25 +29,36 @@ class AtalhoDeCasa extends HttpOverrides {
     final cliente = super.createHttpClient(context);
     cliente.connectionFactory = (uri, proxyHost, proxyPort) {
       if (proxyHost != null) return Socket.startConnect(proxyHost, proxyPort!);
-      if (!uri.isScheme('https')) {
-        return Socket.startConnect(uri.host, uri.port);
+      // Num WebSocket (as ligações usam um) o endereço chega aqui com porta 0:
+      // o dart:io só troca pela porta padrão depois deste ponto.
+      final seguro = uri.isScheme('https');
+      final porta = uri.port != 0 ? uri.port : (seguro ? 443 : 80);
+      if (!seguro) {
+        return Socket.startConnect(uri.host, porta);
       }
       final tentaCasa =
           uri.host == servidor &&
-          uri.port == 443 &&
+          porta == 443 &&
           enderecos.isNotEmpty &&
           DateTime.now().difference(_falhou) > _descanso;
       if (!tentaCasa) {
-        return SecureSocket.startConnect(uri.host, uri.port, context: context);
+        return SecureSocket.startConnect(uri.host, porta, context: context);
       }
       return Future.value(
-        ConnectionTask.fromSocket<Socket>(_casaOuFora(uri, context), () {}),
+        ConnectionTask.fromSocket<Socket>(
+          _casaOuFora(uri.host, porta, context),
+          () {},
+        ),
       );
     };
     return cliente;
   }
 
-  static Future<Socket> _casaOuFora(Uri uri, SecurityContext? context) async {
+  static Future<Socket> _casaOuFora(
+    String nome,
+    int porta,
+    SecurityContext? context,
+  ) async {
     for (final endereco in enderecos) {
       final partes = endereco.split(':');
       Socket? cru;
@@ -73,7 +84,7 @@ class AtalhoDeCasa extends HttpOverrides {
     emCasa = false;
     _falhou = DateTime.now();
     try {
-      return await SecureSocket.connect(uri.host, uri.port, context: context);
+      return await SecureSocket.connect(nome, porta, context: context);
     } catch (_) {
       // Sem internet também: na próxima tentativa olha de novo para casa.
       _falhou = DateTime.fromMillisecondsSinceEpoch(0);
