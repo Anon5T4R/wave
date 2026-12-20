@@ -23,6 +23,18 @@ extension MatrixRtcClientExtension on Client {
         '/_matrix/client/unstable/org.matrix.msc4143/rtc/transports',
       ),
     );
+    // Wave: o Tuwunel responde em `rtc_transports`, com o endereço do serviço
+    // de passe em `livekit_service_url`. Lido aqui, sem depender do
+    // well-known, que o app guarda por 3 dias.
+    final passes =
+        rtcTransportsResult.asValue?.value
+            .tryGetList<Map<String, Object?>>('rtc_transports', TryGet.silent)
+            ?.map((map) => map.tryGet<String>('livekit_service_url'))
+            .whereType<String>()
+            .toList() ??
+        [];
+    if (passes.isNotEmpty) return passes;
+
     final rtcTransports =
         rtcTransportsResult.asValue?.value
             .tryGetList<Map<String, Object?>>('transports')
