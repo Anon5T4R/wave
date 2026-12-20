@@ -67,7 +67,7 @@ As mudanças mais novas estão marcadas no código com um comentário `Wave:`. A
 | `lib/widgets/matrix.dart` | Uma linha: `LigacaoPropria.mudaTela(foreground)` |
 | `lib/pages/chat_list/chat_list.dart` | Chama `Atualizacao.confere` no lugar do `UpdateNotifier` deles |
 | `lib/pages/settings/settings_view.dart` | Item `ProcurarAtualizacao` ("Procurar atualização") na lista das Configurações, e o import de `atualizacao.dart` |
-| `lib/utils/matrix_live_kit_calls/matrix_live_kit_call.dart` | Em `getLiveKitServiceUrls`, lê primeiro `rtc_transports[].livekit_service_url` da resposta do Tuwunel. Sem isto o botão de ligar depende do well-known, que o app guarda por 3 dias. Se eles passarem a pedir o passe pelo endereço novo do Matrix (`/rtc/livekit/get_token`), ver a seção Ligações do Wave no REFAZER: o serviço de passe pode sair |
+| `lib/utils/matrix_live_kit_calls/matrix_live_kit_call.dart` | Em `getLiveKitServiceUrls`, o caminho do pedido vai sem `/_matrix` (o deles saía duplicado e sempre dava 404; conferir se já corrigiram) e lê primeiro `rtc_transports[].livekit_service_url` da resposta do Tuwunel. Sem isto o botão de ligar depende do well-known, que o app guarda por 3 dias. Se eles passarem a pedir o passe pelo endereço novo do Matrix (`/rtc/livekit/get_token`), ver a seção Ligações do Wave no REFAZER: o serviço de passe pode sair |
 | `lib/pages/settings_notifications/settings_notifications_view.dart` | Mostra `AvisosNoCelular` |
 | `android/app/src/main/AndroidManifest.xml` | Nome Wave; 7 permissões novas; `LigacaoService`, `LigacaoReceiver`, `InstaladorReceiver` |
 | `android/.../MainActivity.kt` | Uma linha: `LigacaoCanal.registra(...)` |

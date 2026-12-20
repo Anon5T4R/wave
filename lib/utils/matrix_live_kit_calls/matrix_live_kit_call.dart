@@ -18,11 +18,10 @@ extension MatrixRtcClientExtension on Client {
     final wellKnown = await getWellknown();
 
     final rtcTransportsResult = await Result.capture(
-      request(
-        .GET,
-        '/_matrix/client/unstable/org.matrix.msc4143/rtc/transports',
-      ),
+      request(.GET, '/client/unstable/org.matrix.msc4143/rtc/transports'),
     );
+    // Wave: o caminho acima vai sem `/_matrix`, que o `request` já põe (com
+    // ele o pedido saía para `/_matrix/_matrix/...` e sempre falhava).
     // Wave: o Tuwunel responde em `rtc_transports`, com o endereço do serviço
     // de passe em `livekit_service_url`. Lido aqui, sem depender do
     // well-known, que o app guarda por 3 dias.
