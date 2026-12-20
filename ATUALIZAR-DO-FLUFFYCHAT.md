@@ -27,7 +27,7 @@ Só quando interessa: correção de segurança, falha que nos atinge (mensagem q
 | `lib/config/temas_da_casa.dart` | Temas Hame, Ryuu e personalizado, e o papel de parede da lista (`FundoDoTema`: usa o fundo próprio da lista ou, sem ele, o da conversa) |
 | `lib/config/versao_wave.dart` | `numeroDaVersao`, o número que o atualizador compara |
 | `lib/utils/atualizacao.dart` | Atualização pelo próprio app (lê `versao.json`, baixa, confere, instala) e o item `ProcurarAtualizacao`; também lê o campo `casa` e passa para o atalho de casa |
-| `lib/utils/atalho_de_casa.dart` | Atalho de casa: em casa liga direto no servidor pelo endereço local, com o mesmo nome e certificado (`HttpOverrides` global) |
+| `lib/utils/atalho_de_casa.dart` | Atalho de casa: em casa liga direto no servidor pelo endereço local, com o mesmo nome e certificado (`HttpOverrides` global). Num WebSocket o `dart:io` entrega o endereço com porta 0: o atalho troca por 443/80 (sem isto as ligações não conectam; teste: `WebSocket.connect('wss://chat.taylorserver.com.br/livekit/sfu/rtc')` tem de dar 401, não erro de conexão) |
 | `lib/utils/ligacao_propria.dart` | Ligação própria com o servidor para avisar sem Google |
 | `lib/pages/settings_notifications/avisos_no_celular.dart` | Guia de notificações, bateria e início automático |
 | `android/.../LigacaoService.kt`, `LigacaoCanal.kt`, `Instalador.kt` | Serviço em primeiro plano, canal com o Dart, instalador do APK |
