@@ -68,6 +68,8 @@ As mudanças mais novas estão marcadas no código com um comentário `Wave:`. A
 | `lib/pages/chat_list/chat_list.dart` | Chama `Atualizacao.confere` no lugar do `UpdateNotifier` deles |
 | `lib/pages/settings/settings_view.dart` | Item `ProcurarAtualizacao` ("Procurar atualização") na lista das Configurações, e o import de `atualizacao.dart` |
 | `lib/utils/matrix_live_kit_calls/matrix_live_kit_call.dart` | Em `getLiveKitServiceUrls`, o caminho do pedido vai sem `/_matrix` (o deles saía duplicado e sempre dava 404; conferir se já corrigiram) e lê primeiro `rtc_transports[].livekit_service_url` da resposta do Tuwunel. Sem isto o botão de ligar depende do well-known, que o app guarda por 3 dias. Se eles passarem a pedir o passe pelo endereço novo do Matrix (`/rtc/livekit/get_token`), ver a seção Ligações do Wave no REFAZER: o serviço de passe pode sair |
+| `lib/pages/chat/chat.dart` | Depois de abrir a ligação pelo `action=call`, tira o `action` do endereço. Se ficar, a ligação reabre sozinha quando a tela da conversa é recriada, e num chat direto ela reconecta sem perguntar (nos registros do LiveKit aparece a pessoa entrando de novo segundos depois de sair, às vezes presa até `JOIN_TIMEOUT`, com o som do celular baixo) |
+| `lib/utils/push_helper.dart` | Em `_showIncomingCall`, a conferência de "já está tocando" compara pela sala (`extra.roomId`), porque o id de cada aviso é sorteado e o deles nunca batia |
 | `lib/pages/settings_notifications/settings_notifications_view.dart` | Mostra `AvisosNoCelular` |
 | `android/app/src/main/AndroidManifest.xml` | Nome Wave; 7 permissões novas; `LigacaoService`, `LigacaoReceiver`, `InstaladorReceiver` |
 | `android/.../MainActivity.kt` | Uma linha: `LigacaoCanal.registra(...)` |
@@ -118,7 +120,7 @@ Apagado por nós: `lib/utils/show_update_snackbar.dart` (o atualizador deles). S
 Antes de compilar, três conferências rápidas dizem se alguma mudança nossa se perdeu:
 
 1. `git diff --name-status <tag nova> HEAD` tem de listar todos os arquivos das tabelas acima. Arquivo das tabelas que não aparece voltou ao original deles.
-2. `git grep -n "Wave:" -- lib windows android ':!lib/l10n'` tem de achar marcas em dezesseis arquivos: `matrix_live_kit_call.dart`, `settings_view.dart`, `intro_page.dart`, `login_scaffold.dart`, `sticker_picker_dialog.dart`, `chat_encryption_settings_view.dart`, `error_reporter.dart`, `themes.dart`, `chat_list_item.dart`, `account_config.dart`, `settings_style.dart`, `settings_style_view.dart`, os dois `styles.xml`, `flutter_window.cpp` e `main.cpp`.
+2. `git grep -n "Wave:" -- lib windows android ':!lib/l10n'` tem de achar marcas em dezoito arquivos: `matrix_live_kit_call.dart`, `chat.dart`, `push_helper.dart`, `settings_view.dart`, `intro_page.dart`, `login_scaffold.dart`, `sticker_picker_dialog.dart`, `chat_encryption_settings_view.dart`, `error_reporter.dart`, `themes.dart`, `chat_list_item.dart`, `account_config.dart`, `settings_style.dart`, `settings_style_view.dart`, os dois `styles.xml`, `flutter_window.cpp` e `main.cpp`.
 3. `git grep -n "FluffyChat" -- lib/l10n/intl_pt_BR.arb lib/config/setting_keys.dart` não pode achar nada que apareça na tela. É normal achar a linha da licença no topo do `setting_keys.dart` e nomes de chave como `newMessageInFluffyChat`; o que vale é o texto à direita dos dois-pontos.
 
 ## Gerar os instaladores

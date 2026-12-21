@@ -443,6 +443,17 @@ class ChatController extends State<ChatPageWithRoom>
       _checkMatrixRtcCallSupport();
       if (widget.action == 'call') {
         Matrix.of(context).activeCallRoomId.value = room.id;
+        // Wave: tira o "action=call" do endereço depois de usar. Se ficasse,
+        // cada vez que esta tela fosse recriada a ligação abria de novo
+        // sozinha, mesmo depois de desligada.
+        final uri = GoRouterState.of(context).uri;
+        final resto = {...uri.queryParameters}..remove('action');
+        context.go(
+          Uri(
+            path: uri.path,
+            queryParameters: resto.isEmpty ? null : resto,
+          ).toString(),
+        );
       }
     });
     web.window.addEventListener('paste', _handleClipboardFilePasteWeb);

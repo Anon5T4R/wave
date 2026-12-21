@@ -488,7 +488,14 @@ extension on PushNotification {
 Future<void> _showIncomingCall(Event event, L10n l10n) async {
   final callId = '${event.room.id}|${event.room.client.clientName}';
   final activeCalls = await FlutterCallkitIncoming.activeCalls();
-  if (activeCalls.any((call) => call.id == callId)) {
+  // Wave: o id de cada aviso é sorteado, então compara pela sala. Antes essa
+  // conferência nunca batia e o mesmo toque podia aparecer duas vezes.
+  if (activeCalls.any(
+    (call) =>
+        call.id == callId ||
+        (call.extra?['roomId'] == event.room.id &&
+            call.extra?['clientName'] == event.room.client.clientName),
+  )) {
     Logs().d(
       'Call with this ID is already active. Ignoring this Push Notification...',
       callId,
