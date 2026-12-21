@@ -352,6 +352,13 @@ class ChatView extends StatelessWidget {
                                 height: MediaQuery.sizeOf(context).height,
                                 width: MediaQuery.sizeOf(context).width,
                                 isThumbnail: false,
+                                // Wave: decodifica no tamanho da tela.
+                                decodeWidth:
+                                    (MediaQuery.sizeOf(context).width *
+                                            MediaQuery.devicePixelRatioOf(
+                                              context,
+                                            ))
+                                        .ceil(),
                                 placeholder: (_) => Container(),
                               ),
                             ),

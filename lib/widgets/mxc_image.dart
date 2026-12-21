@@ -35,6 +35,10 @@ class MxcImage extends StatefulWidget {
   final Client? client;
   final BorderRadius borderRadius;
 
+  /// Wave: largura em que a imagem é decodificada. Sem isso uma foto grande
+  /// vira uma textura do tamanho original, pesada para celular simples.
+  final int? decodeWidth;
+
   static void clearCache(String cacheName) =>
       _MxcImageState._imageDataCaches.remove(cacheName);
 
@@ -55,6 +59,7 @@ class MxcImage extends StatefulWidget {
     this.client,
     this.borderRadius = BorderRadius.zero,
     this.cacheName,
+    this.decodeWidth,
     super.key,
   });
 
@@ -199,6 +204,7 @@ class _MxcImageState extends State<MxcImage> {
                   width: widget.width,
                   height: widget.height,
                   fit: widget.fit,
+                  cacheWidth: widget.decodeWidth,
                   filterQuality: widget.isThumbnail
                       ? FilterQuality.low
                       : FilterQuality.medium,

@@ -226,29 +226,38 @@ class FundoDoTema extends StatelessWidget {
     final config = Matrix.of(context).client.applicationAccountConfig;
     final fundo = config.listWallpaperUrl ?? config.wallpaperUrl;
     if (fundo == null) return child;
+    final desfoque = config.wallpaperBlur ?? 0.0;
+    // A imagem só cobre a tela inteira se souber o tamanho dela.
+    final Widget imagem = LayoutBuilder(
+      builder: (context, espaco) => MxcImage(
+        cacheKey: fundo.toString(),
+        uri: fundo,
+        fit: BoxFit.cover,
+        width: espaco.maxWidth,
+        height: espaco.maxHeight,
+        isThumbnail: false,
+        // Decodifica no tamanho da tela, não no da foto original.
+        decodeWidth: (espaco.maxWidth * MediaQuery.devicePixelRatioOf(context))
+            .ceil(),
+        placeholder: (_) => const SizedBox.shrink(),
+      ),
+    );
     return Stack(
       children: [
         Positioned.fill(
           child: Opacity(
             opacity: (config.wallpaperOpacity ?? 0.5) * 0.6,
-            child: ImageFiltered(
-              imageFilter: ImageFilter.blur(
-                sigmaX: config.wallpaperBlur ?? 0.0,
-                sigmaY: config.wallpaperBlur ?? 0.0,
-              ),
-              // A imagem só cobre a tela inteira se souber o tamanho dela.
-              child: LayoutBuilder(
-                builder: (context, espaco) => MxcImage(
-                  cacheKey: fundo.toString(),
-                  uri: fundo,
-                  fit: BoxFit.cover,
-                  width: espaco.maxWidth,
-                  height: espaco.maxHeight,
-                  isThumbnail: false,
-                  placeholder: (_) => const SizedBox.shrink(),
-                ),
-              ),
-            ),
+            // Sem desfoque, não cria a camada de filtro à toa: é a parte mais
+            // pesada para o chip de vídeo e fica na primeira tela do app.
+            child: desfoque <= 0
+                ? imagem
+                : ImageFiltered(
+                    imageFilter: ImageFilter.blur(
+                      sigmaX: desfoque,
+                      sigmaY: desfoque,
+                    ),
+                    child: imagem,
+                  ),
           ),
         ),
         child,

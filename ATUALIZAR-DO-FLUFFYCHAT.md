@@ -73,6 +73,8 @@ As mudanças mais novas estão marcadas no código com um comentário `Wave:`. A
 | `lib/pages/settings_notifications/settings_notifications_view.dart` | Mostra `AvisosNoCelular` |
 | `android/app/src/main/AndroidManifest.xml` | Nome Wave; 7 permissões novas; `LigacaoService`, `LigacaoReceiver`, `InstaladorReceiver` |
 | `android/.../MainActivity.kt` | `LigacaoCanal.registra(...)`; contador `telasAbertas` (em `onCreate`/`onDestroy`) e `reiniciaMotor()`, usados pelo `LigacaoService.onTaskRemoved` para reiniciar o app quando ele é fechado pelos recentes (derruba o processo se o app está sem restrição de bateria, senão troca só o motor) |
+| `lib/widgets/mxc_image.dart` | Parâmetro opcional `decodeWidth`, passado como `cacheWidth` ao `Image.memory` |
+| `lib/pages/chat/chat_view.dart` | No papel de parede da conversa, passa `decodeWidth` (largura da tela em pixels) ao `MxcImage` |
 | `lib/pages/call/call_view_model.dart` | `_encerraAvisosDaSala()` no `dispose`: tira todo aviso de chamada da sala, mesmo quando a ligação falhou antes de conectar |
 | `android/app/build.gradle.kts` | `applicationId = br.com.taylorserver.chat`; `abiFilters` só sem `split-per-abi` |
 
@@ -121,7 +123,7 @@ Apagado por nós: `lib/utils/show_update_snackbar.dart` (o atualizador deles). S
 Antes de compilar, três conferências rápidas dizem se alguma mudança nossa se perdeu:
 
 1. `git diff --name-status <tag nova> HEAD` tem de listar todos os arquivos das tabelas acima. Arquivo das tabelas que não aparece voltou ao original deles.
-2. `git grep -n "Wave:" -- lib windows android ':!lib/l10n'` tem de achar marcas em vinte e dois arquivos: `main.dart`, `call_view_model.dart`, `LigacaoService.kt`, `MainActivity.kt`, `matrix_live_kit_call.dart`, `chat.dart`, `push_helper.dart`, `settings_view.dart`, `intro_page.dart`, `login_scaffold.dart`, `sticker_picker_dialog.dart`, `chat_encryption_settings_view.dart`, `error_reporter.dart`, `themes.dart`, `chat_list_item.dart`, `account_config.dart`, `settings_style.dart`, `settings_style_view.dart`, os dois `styles.xml`, `flutter_window.cpp` e `main.cpp`.
+2. `git grep -n "Wave:" -- lib windows android ':!lib/l10n'` tem de achar marcas em vinte e quatro arquivos: `mxc_image.dart`, `chat_view.dart`, `main.dart`, `call_view_model.dart`, `LigacaoService.kt`, `MainActivity.kt`, `matrix_live_kit_call.dart`, `chat.dart`, `push_helper.dart`, `settings_view.dart`, `intro_page.dart`, `login_scaffold.dart`, `sticker_picker_dialog.dart`, `chat_encryption_settings_view.dart`, `error_reporter.dart`, `themes.dart`, `chat_list_item.dart`, `account_config.dart`, `settings_style.dart`, `settings_style_view.dart`, os dois `styles.xml`, `flutter_window.cpp` e `main.cpp`.
 3. `git grep -n "FluffyChat" -- lib/l10n/intl_pt_BR.arb lib/config/setting_keys.dart` não pode achar nada que apareça na tela. É normal achar a linha da licença no topo do `setting_keys.dart` e nomes de chave como `newMessageInFluffyChat`; o que vale é o texto à direita dos dois-pontos.
 
 ## Gerar os instaladores
