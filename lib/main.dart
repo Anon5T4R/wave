@@ -110,7 +110,15 @@ void main(List<String> args) => runZonedGuarded(() async {
     BackgroundPush.clientOnly(clients);
     await LigacaoPropria.inicia(clientes: () => clients, telaAberta: false);
     // To start the flutter engine afterwards we add an custom observer.
-    WidgetsBinding.instance.addObserver(AppStarter(clients, store));
+    final starter = AppStarter(clients, store);
+    WidgetsBinding.instance.addObserver(starter);
+    // Wave: se a tela foi aberta enquanto esta partida em segundo plano ainda
+    // carregava, o aviso de "abriu" já passou e ninguém montava a tela (ficava
+    // preta). Confere o estado agora.
+    final agora = WidgetsBinding.instance.lifecycleState;
+    if (agora != null && agora != AppLifecycleState.detached) {
+      starter.didChangeAppLifecycleState(agora);
+    }
     Logs().i(
       '${AppSettings.applicationName.value} started in background-fetch mode. No GUI will be created unless the app is no longer detached.',
     );
@@ -152,8 +160,15 @@ Future<void> startGui(List<Client> clients, SharedPreferences store) async {
 
   // Preload first client
   final firstClient = clients.firstOrNull;
-  await firstClient?.roomsLoading;
-  await firstClient?.accountDataLoading;
+  // Wave: a tela abre mesmo que o carregamento prévio falhe ou demore.
+  try {
+    await firstClient?.roomsLoading?.timeout(const Duration(seconds: 15));
+    await firstClient?.accountDataLoading?.timeout(
+      const Duration(seconds: 15),
+    );
+  } catch (e, s) {
+    Logs().w('Preload of first client failed', e, s);
+  }
 
   runApp(
     FluffyChatApp(

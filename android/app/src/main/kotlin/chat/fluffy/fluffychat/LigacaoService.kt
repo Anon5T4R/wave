@@ -57,7 +57,26 @@ class LigacaoService : Service() {
 
     // Alguns celulares matam o app ao tirá-lo dos recentes: volta em seguida.
     override fun onTaskRemoved(rootIntent: Intent?) {
-        if (Ligacao.ligada(this)) Ligacao.agenda(this, 5_000)
+        if (!Ligacao.ligada(this)) return
+        Ligacao.agenda(this, 5_000)
+        // Wave: fechar pelos recentes reinicia o app de verdade. Como este
+        // serviço segura o processo e o motor do Flutter, sem isso um defeito
+        // (tela preta, ligação presa) continuava igual ao abrir de novo.
+        val c = applicationContext
+        Handler(Looper.getMainLooper()).postDelayed({
+            if (MainActivity.telasAbertas > 0) return@postDelayed // já reabriram
+            val livre = (c.getSystemService(Context.POWER_SERVICE) as PowerManager)
+                .isIgnoringBatteryOptimizations(c.packageName)
+            if (livre) {
+                // Sem restrição de bateria o Android deixa o serviço voltar
+                // sozinho (e o alarme acima garante): derruba tudo.
+                android.os.Process.killProcess(android.os.Process.myPid())
+            } else {
+                // Com restrição o serviço poderia não voltar e os avisos
+                // parariam: troca só o motor do Flutter.
+                MainActivity.reiniciaMotor(c)
+            }
+        }, 700)
     }
 
     override fun onDestroy() {

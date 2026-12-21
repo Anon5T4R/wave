@@ -62,7 +62,7 @@ As mudanças mais novas estão marcadas no código com um comentário `Wave:`. A
 
 | Arquivo | Mudança nossa |
 |---|---|
-| `lib/main.dart` | Sobe `LigacaoPropria` no lugar do serviço de push deles; logo depois de `AppSettings.init()`, fora da web, lê `casaDoServidor` e põe `HttpOverrides.global = AtalhoDeCasa()` |
+| `lib/main.dart` | Sobe `LigacaoPropria` no lugar do serviço de push deles; logo depois de `AppSettings.init()`, fora da web, lê `casaDoServidor` e põe `HttpOverrides.global = AtalhoDeCasa()`; na partida em segundo plano, depois de `addObserver(AppStarter)`, confere o estado da tela na hora (senão abrir o app no meio da partida deixava a tela preta); em `startGui`, o carregamento prévio tem limite de 15 s e não impede o `runApp` |
 | `lib/utils/background_push.dart` | Se a ligação própria está ativa, usa ela e abre o guia; não mostra o aviso de "sem Google" |
 | `lib/widgets/matrix.dart` | Uma linha: `LigacaoPropria.mudaTela(foreground)` |
 | `lib/pages/chat_list/chat_list.dart` | Chama `Atualizacao.confere` no lugar do `UpdateNotifier` deles |
@@ -72,7 +72,8 @@ As mudanças mais novas estão marcadas no código com um comentário `Wave:`. A
 | `lib/utils/push_helper.dart` | Em `_showIncomingCall`, a conferência de "já está tocando" compara pela sala (`extra.roomId`), porque o id de cada aviso é sorteado e o deles nunca batia |
 | `lib/pages/settings_notifications/settings_notifications_view.dart` | Mostra `AvisosNoCelular` |
 | `android/app/src/main/AndroidManifest.xml` | Nome Wave; 7 permissões novas; `LigacaoService`, `LigacaoReceiver`, `InstaladorReceiver` |
-| `android/.../MainActivity.kt` | Uma linha: `LigacaoCanal.registra(...)` |
+| `android/.../MainActivity.kt` | `LigacaoCanal.registra(...)`; contador `telasAbertas` (em `onCreate`/`onDestroy`) e `reiniciaMotor()`, usados pelo `LigacaoService.onTaskRemoved` para reiniciar o app quando ele é fechado pelos recentes (derruba o processo se o app está sem restrição de bateria, senão troca só o motor) |
+| `lib/pages/call/call_view_model.dart` | `_encerraAvisosDaSala()` no `dispose`: tira todo aviso de chamada da sala, mesmo quando a ligação falhou antes de conectar |
 | `android/app/build.gradle.kts` | `applicationId = br.com.taylorserver.chat`; `abiFilters` só sem `split-per-abi` |
 
 Apagado por nós: `lib/utils/show_update_snackbar.dart` (o atualizador deles). Se a versão nova mexer nele, o conflito se resolve apagando.
@@ -120,7 +121,7 @@ Apagado por nós: `lib/utils/show_update_snackbar.dart` (o atualizador deles). S
 Antes de compilar, três conferências rápidas dizem se alguma mudança nossa se perdeu:
 
 1. `git diff --name-status <tag nova> HEAD` tem de listar todos os arquivos das tabelas acima. Arquivo das tabelas que não aparece voltou ao original deles.
-2. `git grep -n "Wave:" -- lib windows android ':!lib/l10n'` tem de achar marcas em dezoito arquivos: `matrix_live_kit_call.dart`, `chat.dart`, `push_helper.dart`, `settings_view.dart`, `intro_page.dart`, `login_scaffold.dart`, `sticker_picker_dialog.dart`, `chat_encryption_settings_view.dart`, `error_reporter.dart`, `themes.dart`, `chat_list_item.dart`, `account_config.dart`, `settings_style.dart`, `settings_style_view.dart`, os dois `styles.xml`, `flutter_window.cpp` e `main.cpp`.
+2. `git grep -n "Wave:" -- lib windows android ':!lib/l10n'` tem de achar marcas em vinte e dois arquivos: `main.dart`, `call_view_model.dart`, `LigacaoService.kt`, `MainActivity.kt`, `matrix_live_kit_call.dart`, `chat.dart`, `push_helper.dart`, `settings_view.dart`, `intro_page.dart`, `login_scaffold.dart`, `sticker_picker_dialog.dart`, `chat_encryption_settings_view.dart`, `error_reporter.dart`, `themes.dart`, `chat_list_item.dart`, `account_config.dart`, `settings_style.dart`, `settings_style_view.dart`, os dois `styles.xml`, `flutter_window.cpp` e `main.cpp`.
 3. `git grep -n "FluffyChat" -- lib/l10n/intl_pt_BR.arb lib/config/setting_keys.dart` não pode achar nada que apareça na tela. É normal achar a linha da licença no topo do `setting_keys.dart` e nomes de chave como `newMessageInFluffyChat`; o que vale é o texto à direita dos dois-pontos.
 
 ## Gerar os instaladores

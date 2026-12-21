@@ -463,6 +463,7 @@ class CallViewModel extends ValueNotifier<CallViewModelState> {
     if (callKitId != null) {
       FlutterCallkitIncoming.endCall(callKitId);
     }
+    _encerraAvisosDaSala(room);
     final liveKitRoom = value.room;
     if (liveKitRoom != null) {
       liveKitRoom.removeListener(notifyListeners);
@@ -475,6 +476,24 @@ class CallViewModel extends ValueNotifier<CallViewModelState> {
     _audioPlayer.dispose();
     WakelockPlus.disable();
     super.dispose();
+  }
+
+  /// Wave: tira do celular todo aviso de chamada desta sala. Se a ligação
+  /// falhava antes de conectar, o aviso ficava guardado para sempre: a tela
+  /// de ligação reabria sozinha e o celular deixava de tocar para esta sala.
+  static Future<void> _encerraAvisosDaSala(Room room) async {
+    if (!PlatformInfos.isMobile) return;
+    try {
+      final calls = await FlutterCallkitIncoming.activeCalls();
+      for (final call in calls) {
+        if (call.extra?['roomId'] == room.id &&
+            call.extra?['clientName'] == room.client.clientName) {
+          await FlutterCallkitIncoming.endCall(call.id);
+        }
+      }
+    } catch (e, s) {
+      Logs().w('Unable to clear call notifications', e, s);
+    }
   }
 
   Future<void> _playSoundIndex(

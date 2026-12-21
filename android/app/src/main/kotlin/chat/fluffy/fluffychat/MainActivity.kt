@@ -6,11 +6,24 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.dart.DartExecutor.DartEntrypoint
 
 import android.content.Context
+import android.os.Bundle
 
 class MainActivity : FlutterFragmentActivity() {
 
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(base)
+    }
+
+    // Wave: conta as telas abertas, para o LigacaoService saber se o app foi
+    // mesmo fechado antes de reiniciá-lo.
+    override fun onCreate(savedInstanceState: Bundle?) {
+        telasAbertas++
+        super.onCreate(savedInstanceState)
+    }
+
+    override fun onDestroy() {
+        telasAbertas--
+        super.onDestroy()
     }
 
 
@@ -30,6 +43,21 @@ class MainActivity : FlutterFragmentActivity() {
 
     companion object {
         var engine: FlutterEngine? = null
+
+        @Volatile
+        var telasAbertas = 0
+
+        /** Troca o motor do Flutter por um novo, sem derrubar o processo. */
+        fun reiniciaMotor(context: Context) {
+            val velho = engine ?: return
+            engine = null
+            try {
+                velho.destroy()
+            } catch (e: Exception) {
+                android.util.Log.w("WaveLigacao", "Motor antigo não fechou direito", e)
+            }
+            provideRunningEngine(context)
+        }
         fun provideEngine(context: Context): FlutterEngine {
             val eng = engine ?: FlutterEngine(context, emptyArray(), true, false)
                 .also { LigacaoCanal.registra(it, context.applicationContext) }
